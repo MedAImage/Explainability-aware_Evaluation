@@ -16,7 +16,6 @@ Install all the required dependencies using:
 pip install -r requirements.txt
 ```
 
-The requirements file specifies the package versions used in our experiments, including Pytorch and Torchvisions builds for CUDA 12.1.
 
 ## Dataset
 
@@ -89,7 +88,7 @@ python augment_dataset.py --dataset DATASET.json --dataroot PARENT_DIRECTORY_OF_
 ```
 
 ### Data splitting
-Once the dataset is prepared, it has to be split into train/validation/test sets. We provide two different scripts for this purpose in "data_organization": one producing a single partitioning and another one for K-fold cross-validation. To ensure the reproducibility of the results, both scripts require a random seed as an argument. They can be run as follows:
+Once the dataset is prepared, it has to be split into train/validation/test sets. We provide two different scripts for this purpose in "data_organization": one producing a single partitioning and another one for K-fold cross-validation. To ensure the reproducibility of the results, both scripts require a random seed as an argument. The seed used in our experiments id 76014.
 
 For a single partitioning, run the following command:
 ```python
@@ -172,7 +171,7 @@ To train a model, use *train.py*, specifying the data and training configuration
 * --number_of_epochs: maximum number of epochs.
 * --patience: number of epochs to wait for loss improvement on the validation set before stopping training.
 * --learning_rate: learning rate.
-* --positive_classes: name of the lesion acting as the target class (use *Nodulo* for masses and *microcalcificaciones* for microcalcifications).
+* --positive_classes: name of the lesion acting as the target class (use *Nodulo* for masses and *Microcalcificaciones* for microcalcifications).
 * --seed: random seed used to establish different training conditions.
 * --seed_split: seed used to generate the data split (used for the organization of the model files).
 * --model_save_path: path where the model will be saved (default is *bestModels*).
@@ -270,7 +269,7 @@ The script *get_xai_perturbation_based_results.py* progressively replaces image 
 * Most Relevant First (MoRF)
 * Least Relevant First (LeRF)
 
-Comparing the resulting prediction curves assesses whether pertubed regions assigned higher causes a greater decrease in the predicted probability of the positive class.
+Comparing the resulting prediction curves allows for the assessment of the influence of pertubed regions in the predicted probability of the positive class.
 
 The script accepts the following arguments:
 
@@ -310,7 +309,7 @@ This repository contains several tools to summarize and visualize the metrics in
 
 * `analyze_xai_results.py`: analyzes the fidelity and quality of XAI methods by evaluating the correspondence between explanation maps and model predictions, as well as the alignment of the highlighted image regions with the data annotations. For this purpose, it generates a table with the mean and standard deviation of the Spearman correlation between the logit of the target class and the total activation of the explanation map for each architecture and explainability method. In addition, it generates a boxplot comparing the pointing game accuracy of the different methods, and a swarmplot showing the ROI energy fraction provided by each explanation map for different architectures and energy thresholds. To run the script, specify the path to the result files (`Results/XAI_main_metrics`) using the --metrics_path argument. 
 
-* `analyze_roi_perturbation_results.py`: analyzes the sensitivity of the ROI Energy Fraction to variations in size and position of the annotations. The script generates two figures showing how the score changes in relation to the original one (original annotations) across lesion types, model architectures and energy thresholds.
+* `analyze_roi_perturbation_results.py`: analyzes the sensitivity of the ROI Energy Fraction to variations in size and position of the annotations. The script generates two figures showing how the score changes in relation to the original one (original annotations) across lesion types, model architectures and energy thresholds. 
 
 * `analyze_xai_perturbation_based_results.py`: compares the faithfulness of different explanation methods using ΔAUC, defined as AUC LeRF − AUC MoRF. It generates boxplots for each model architecture, showing the distribution of ΔAUC across seeds and folds.
 
